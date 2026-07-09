@@ -1,0 +1,111 @@
+.report-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-toolbar {
+  display: flex;
+  gap: 4px;
+}
+
+.toolbar-tab {
+  background: transparent;
+  border: 1px solid var(--ink-border);
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
+.toolbar-tab.active {
+  color: var(--ink-bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.report-paper {
+  background: var(--paper);
+  border: 1px solid var(--paper-border);
+  border-radius: var(--radius);
+  padding: 40px 48px;
+  min-height: 200px;
+}
+
+.report-markdown {
+  color: var(--text-on-paper);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  font-size: 0.98rem;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.report-markdown pre {
+  overflow-x: auto;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: var(--radius-sm);
+}
+
+.report-markdown h1,
+.report-markdown h2,
+.report-markdown h3 {
+  font-family: var(--font-display);
+  color: var(--text-on-paper);
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+}
+
+.report-markdown h2 {
+  border-bottom: 1px solid var(--paper-border);
+  padding-bottom: 6px;
+}
+
+.report-markdown a {
+  color: var(--accent-dim);
+}
+
+.report-markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+.report-markdown th,
+.report-markdown td {
+  border: 1px solid var(--paper-border);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.report-editor {
+  width: 100%;
+  min-height: 400px;
+  background: transparent;
+  border: none;
+  color: var(--text-on-paper);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.report-editor:focus-visible {
+  outline: none;
+}
+
+.stream-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  background: var(--accent-dim);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

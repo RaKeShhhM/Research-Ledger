@@ -1,0 +1,31 @@
+.dashboard-header h1 {
+  font-size: 2rem;
+  margin-top: 6px;
+  margin-bottom: 28px;
+}
+
+.ask-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.ask-form input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 0.98rem;
+}
+
+.ask-form button {
+  white-space: nowrap;
+}
+
+.generation-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-card {
+  padding: 24px 28px;
+}

@@ -1,0 +1,93 @@
+.stage-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.stage-row {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-left: 1px solid var(--ink-border);
+  padding-left: 20px;
+  margin-left: 15px;
+  position: relative;
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+  min-width: 0; /* flex children default to min-width:auto, which lets long
+                   text push past the container -- this is the actual fix
+                   for content "escaping" its box in a flex layout */
+}
+
+.stage-row.active,
+.stage-row.done {
+  opacity: 1;
+}
+
+.stage-marker {
+  position: absolute;
+  left: -15px;
+  top: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink-surface);
+  border: 1px solid var(--ink-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-row.active .stage-marker {
+  border-color: var(--accent);
+}
+
+.stage-row.done .stage-marker {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.stage-number {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.stage-row.done .stage-number {
+  display: none;
+}
+
+.stage-stamp {
+  color: #1b1508;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.stage-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.stage-label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stage-log {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stage-log-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
