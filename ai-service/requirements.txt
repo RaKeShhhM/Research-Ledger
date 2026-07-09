@@ -1,0 +1,17 @@
+# --- Phase 1: Core AI Research Pipeline ---
+# All of these are free / have generous free tiers.
+
+langchain==0.3.7          # agent orchestration framework
+langchain-groq==0.2.1     # Groq LLM wrapper for LangChain
+tavily-python==0.5.0      # Tavily web search SDK (free tier: ~1000 searches/month)
+python-dotenv==1.0.1      # loads API keys from .env file
+rich==13.9.4              # pretty console output (progress, colors)
+pydantic==2.9.2           # data validation for our report structure
+
+# --- Phase 2: Embeddings + Vector DB (dedup + RAG) ---
+chromadb==0.5.20               # free, open-source, runs locally -- no hosting cost
+sentence-transformers==3.3.1   # free local embeddings -- no API calls, no cost
+
+# --- Phase 3: HTTP API (so Node can call this pipeline) ---
+fastapi==0.115.5     # lightweight Python web framework, free/open-source
+uvicorn==0.32.1      # ASGI server that runs the FastAPI app

@@ -1,0 +1,25 @@
+{
+  "name": "ai-research-assistant-server",
+  "version": "1.0.0",
+  "description": "Node/Express backend: auth, MongoDB history, and the client for the Python AI microservice",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "mongoose": "^8.8.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.4.5",
+    "cors": "^2.8.5",
+    "axios": "^1.7.9",
+    "puppeteer": "^23.10.4",
+    "marked": "^15.0.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

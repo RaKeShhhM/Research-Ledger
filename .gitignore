@@ -1,0 +1,94 @@
+```gitignore
+# =========================
+# Dependencies
+# =========================
+node_modules/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env
+
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.pyre/
+.ruff_cache/
+
+# =========================
+# Build Output
+# =========================
+dist/
+build/
+out/
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Operating System
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Package Managers
+# =========================
+.pnp.*
+.npm/
+.yarn/
+.pnpm-store/
+
+# =========================
+# Vite
+# =========================
+vite.svg
+
+# =========================
+# Python Distribution
+# =========================
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# =========================
+# Misc
+# =========================
+.cache/
+temp/
+tmp/
+```
+
+note.md
+
