@@ -20,6 +20,7 @@ Everything here runs 100% locally and free -- sentence-transformers
 downloads a small model once and runs on CPU, no API calls involved.
 """
 
+import os
 import uuid
 import chromadb
 from chromadb.utils import embedding_functions
@@ -31,10 +32,45 @@ from src.config import (
     EMBEDDING_MODEL,
 )
 
-# Loaded once and reused -- this is the free local embedding model.
-_embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
-    model_name=EMBEDDING_MODEL
-)
+from chromadb.api.types import Documents, Embeddings, EmbeddingFunction
+
+class LocalHashingEmbeddingFunction(EmbeddingFunction):
+    """
+    A 100% offline, zero-network fallback embedding function.
+    Uses scikit-learn's HashingVectorizer to convert text chunks into fixed-size
+    numerical vectors without downloading any files or making any HTTP requests.
+    """
+    def __init__(self, n_features: int = 384):
+        from sklearn.feature_extraction.text import HashingVectorizer
+        self.vectorizer = HashingVectorizer(n_features=n_features)
+
+    def __call__(self, input: Documents) -> Embeddings:
+        # transform returns a sparse matrix; convert to dense list of floats
+        return self.vectorizer.transform(input).toarray().tolist()
+
+# Dynamically select embedding function. Hugging Face Inference API is used if API key is provided,
+# which avoids loading PyTorch and local models in RAM-constrained environments like Render.
+# If the local network blocks Hugging Face completely, the user can set USE_OFFLINE_EMBEDDINGS=true
+# to use a local HashingVectorizer.
+hf_api_key = os.getenv("HUGGINGFACE_API_KEY")
+use_offline = os.getenv("USE_OFFLINE_EMBEDDINGS", "false").lower() == "true"
+
+if use_offline:
+    _embedding_fn = LocalHashingEmbeddingFunction()
+elif hf_api_key:
+    _embedding_fn = embedding_functions.HuggingFaceEmbeddingFunction(
+        api_key=hf_api_key,
+        model_name="sentence-transformers/all-MiniLM-L6-v2"
+    )
+else:
+    try:
+        # Fallback to local SentenceTransformer (requires sentence-transformers package to be installed)
+        _embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
+            model_name=EMBEDDING_MODEL
+        )
+    except Exception:
+        # If PyTorch is broken or download fails, fall back to offline hashing
+        _embedding_fn = LocalHashingEmbeddingFunction()
 
 
 def chunk_text(text: str, max_chars: int = CHUNK_SIZE) -> list[str]:

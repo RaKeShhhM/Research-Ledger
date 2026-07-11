@@ -18,6 +18,14 @@ Once running, the Node backend will POST to:
     http://localhost:8000/research
 """
 
+# Override sqlite3 with pysqlite3 if available (important for hosting platforms with older SQLite)
+try:
+    __import__('pysqlite3')
+    import sys
+    sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
+except ImportError:
+    pass
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
