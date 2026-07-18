@@ -50,19 +50,17 @@ Because this service utilizes ChromaDB, deploying via **Docker** on Render is th
 
 ---
 
-## 2. Deploying the Express Server (Node/Express)
+## 2. Deploying the Express Server (Node/Express via Docker)
 
-The Express server handles authentication, history management, and proxies the FastAPI stream.
+To run Puppeteer successfully on Render, the Express server must be deployed using **Docker** so that all system-level dependencies for Chromium are correctly installed.
 
 ### Steps on Render:
 1. Click **New +** and select **Web Service**.
 2. Connect your Git repository.
 3. Set the following details:
    - **Name:** `research-ledger-server`
-   - **Environment:** `Node`
+   - **Environment:** `Docker` (Render detects the `Dockerfile` we created in the `server/` directory)
    - **Root Directory:** `server` *(Important: Point this to the server folder)*
-   - **Build Command:** `npm install`
-   - **Start Command:** `node src/index.js` (or your entry point package.json start script)
 4. Click **Advanced** to add Environment Variables:
    - `PORT`: `5000` (Render will override this, but standard Express should accept `process.env.PORT`)
    - `MONGO_URI`: *[Your MongoDB Atlas Connection String]*

@@ -63,6 +63,7 @@ export async function renderReportToPdf({ topic, content, createdAt }) {
 
   const browser = await puppeteer.launch({
     headless: true,
+    executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
     args: ["--no-sandbox", "--disable-setuid-sandbox"], // needed in most container/CI environments
   });
 
