@@ -8,12 +8,12 @@
  * original spec, kept intentionally lightweight (no heavy WYSIWYG
  * dependency) since raw markdown + live preview is what researchers
  * actually want to tweak citations and headings.
+ * Styled completely using Tailwind CSS.
  */
 
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import "./ReportViewer.css";
 
 export default function ReportViewer({ content, streaming = false, allowEdit = true }) {
   const [mode, setMode] = useState("preview"); // "preview" | "edit"
@@ -26,17 +26,21 @@ export default function ReportViewer({ content, streaming = false, allowEdit = t
   }
 
   return (
-    <div className="report-viewer">
+    <div className="flex flex-col gap-3">
       {!streaming && allowEdit && (
-        <div className="report-toolbar">
+        <div className="flex gap-1">
           <button
-            className={`toolbar-tab ${mode === "preview" ? "active" : ""}`}
+            className={`bg-transparent border border-ink-border text-text-muted py-1.5 px-3.5 rounded-sm text-[13px] hover:border-accent-dim hover:text-text-primary transition-all font-body font-medium ${
+              mode === "preview" ? "!text-ink-bg bg-accent border-accent" : ""
+            }`}
             onClick={() => setMode("preview")}
           >
             Preview
           </button>
           <button
-            className={`toolbar-tab ${mode === "edit" ? "active" : ""}`}
+            className={`bg-transparent border border-ink-border text-text-muted py-1.5 px-3.5 rounded-sm text-[13px] hover:border-accent-dim hover:text-text-primary transition-all font-body font-medium ${
+              mode === "edit" ? "!text-ink-bg bg-accent border-accent" : ""
+            }`}
             onClick={() => setMode("edit")}
           >
             Edit markdown
@@ -44,10 +48,10 @@ export default function ReportViewer({ content, streaming = false, allowEdit = t
         </div>
       )}
 
-      <div className="report-paper">
+      <div className="bg-paper border border-paper-border rounded p-5 sm:p-8 md:p-10 lg:p-12 min-h-[200px]">
         {mode === "edit" && !streaming ? (
           <textarea
-            className="report-editor"
+            className="w-full min-h-[400px] bg-transparent border-none text-text-on-paper font-mono text-[13px] md:text-sm leading-relaxed resize-y focus:outline-none"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             spellCheck={false}

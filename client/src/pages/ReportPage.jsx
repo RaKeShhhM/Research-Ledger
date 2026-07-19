@@ -4,7 +4,6 @@ import { useAuth } from "../context/AuthContext";
 import { api } from "../api/client";
 import Layout from "../components/Layout";
 import ReportViewer from "../components/ReportViewer";
-import "./ReportPage.css";
 
 export default function ReportPage() {
   const { id } = useParams();
@@ -112,51 +111,73 @@ export default function ReportPage() {
 
   return (
     <Layout reports={reports} onDeleteReport={handleDeleteReport}>
-      <Link to="/dashboard" className="back-link">← New research</Link>
+      <Link to="/dashboard" className="text-text-muted hover:text-accent text-sm inline-block mb-6 transition-colors">
+        ← New research
+      </Link>
 
-      {loading && <p className="eyebrow">Loading…</p>}
-      {error && <p className="error-text">{error}</p>}
+      {loading && <p className="font-mono text-xs tracking-wider uppercase text-text-muted animate-pulse">Loading…</p>}
+      {error && <p className="text-danger text-sm font-medium mb-4">{error}</p>}
 
       {report && (
         <>
-          <div className="report-page-header">
-            <span className="eyebrow">
+          <div className="mb-6">
+            <span className="font-mono text-xs tracking-wider uppercase text-text-muted">
               {new Date(report.createdAt).toLocaleDateString(undefined, {
                 month: "long",
                 day: "numeric",
                 year: "numeric",
               })}
             </span>
-            <h1>{report.topic}</h1>
+            <h1 className="text-2xl sm:text-3xl font-display font-semibold mt-1.5 text-text-primary leading-tight">{report.topic}</h1>
 
-            <div className="report-actions">
-              <button className="btn-secondary" onClick={handleExportPdf} disabled={exporting}>
+            <div className="flex flex-wrap gap-2.5 mt-4">
+              <button
+                className="bg-transparent hover:border-accent-dim hover:text-text-primary text-text-primary border border-ink-border rounded-sm py-1.5 px-3.5 text-[13px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                onClick={handleExportPdf}
+                disabled={exporting}
+              >
                 {exporting ? "Exporting…" : "Export PDF"}
               </button>
 
               {report.isPublic ? (
-                <button className="btn-secondary" onClick={handleUnshare} disabled={sharing}>
+                <button
+                  className="bg-transparent hover:border-accent-dim hover:text-text-primary text-text-primary border border-ink-border rounded-sm py-1.5 px-3.5 text-[13px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  onClick={handleUnshare}
+                  disabled={sharing}
+                >
                   {sharing ? "Updating…" : "Unshare"}
                 </button>
               ) : (
-                <button className="btn-secondary" onClick={handleShare} disabled={sharing}>
+                <button
+                  className="bg-transparent hover:border-accent-dim hover:text-text-primary text-text-primary border border-ink-border rounded-sm py-1.5 px-3.5 text-[13px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  onClick={handleShare}
+                  disabled={sharing}
+                >
                   {sharing ? "Sharing…" : "Share"}
                 </button>
               )}
 
-              <button className="btn-danger" onClick={handleDeleteCurrent} disabled={deleting}>
+              <button
+                className="bg-transparent hover:border-danger hover:bg-danger/10 text-danger border border-ink-border rounded-sm py-1.5 px-3.5 text-[13px] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                onClick={handleDeleteCurrent}
+                disabled={deleting}
+              >
                 {deleting ? "Deleting…" : "Delete"}
               </button>
             </div>
 
             {report.isPublic && report.shareId && (
-              <div className="share-link-row">
+              <div className="flex flex-col sm:flex-row gap-2 mt-4 max-w-[480px] w-full">
                 <input
                   readOnly
                   value={`${window.location.origin}/share/${report.shareId}`}
                   onClick={(e) => e.target.select()}
+                  className="flex-1 min-w-0 bg-ink-bg border border-ink-border rounded-sm py-1.5 px-3 font-mono text-xs text-text-muted cursor-pointer focus:outline-none focus:ring-1 focus:ring-accent"
                 />
-                <button className="btn-secondary" onClick={copyShareLink}>
+                <button
+                  className="bg-transparent hover:border-accent-dim hover:text-text-primary text-text-primary border border-ink-border rounded-sm py-1.5 px-3.5 text-[13px] transition-colors whitespace-nowrap"
+                  onClick={copyShareLink}
+                >
                   {copied ? "Copied!" : "Copy link"}
                 </button>
               </div>

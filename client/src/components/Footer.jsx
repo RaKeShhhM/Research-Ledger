@@ -1,16 +1,12 @@
 /**
  * Footer.jsx
  * ----------
- * A quiet closing line for the main content column. Deliberately not
- * a heavy site-wide footer with link columns -- this is a working
- * dashboard, not a marketing page, so it just signs off the page.
+ * A quiet closing line for the main content column. Styled with Tailwind CSS.
  */
-
-import "./Footer.css";
 
 export default function Footer() {
   return (
-    <footer className="app-footer">
+    <footer className="mt-12 pt-4 border-t border-ink-border text-text-muted font-mono text-[11px] md:text-xs">
       <span>Research Ledger — generated with Groq, Tavily &amp; ChromaDB</span>
     </footer>
   );

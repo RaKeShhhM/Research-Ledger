@@ -6,7 +6,6 @@ import { streamReportGeneration } from "../api/stream";
 import Layout from "../components/Layout";
 import StageTimeline from "../components/StageTimeline";
 import ReportViewer from "../components/ReportViewer";
-import "./Dashboard.css";
 
 export default function Dashboard() {
   const { token } = useAuth();
@@ -67,29 +66,36 @@ export default function Dashboard() {
 
   return (
     <Layout reports={reports} onDeleteReport={handleDeleteReport}>
-      <div className="dashboard-header">
-        <span className="eyebrow">New entry</span>
-        <h1>What are you researching?</h1>
+      <div className="mb-6">
+        <span className="font-mono text-xs tracking-wider uppercase text-text-muted">New entry</span>
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-semibold mt-1.5 mb-6 text-text-primary leading-tight">
+          What are you researching?
+        </h1>
       </div>
 
-      <form className="ask-form" onSubmit={handleGenerate}>
+      <form className="flex flex-col sm:flex-row gap-2.5 mb-8 w-full" onSubmit={handleGenerate}>
         <input
           type="text"
           placeholder="e.g. Impact of AI on renewable energy forecasting"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
           disabled={isGenerating}
+          className="flex-1 bg-ink-bg border border-ink-border text-text-primary rounded-sm py-3 px-4 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent text-[15px] sm:text-base transition-all placeholder:text-text-muted/50"
         />
-        <button className="btn-primary" type="submit" disabled={isGenerating || !topic.trim()}>
+        <button
+          className="bg-accent text-ink-bg rounded-sm py-3 px-6 font-semibold hover:bg-[#d9b661] disabled:bg-ink-surface-raised disabled:text-text-muted disabled:cursor-not-allowed transition-colors whitespace-nowrap text-[15px] sm:text-base"
+          type="submit"
+          disabled={isGenerating || !topic.trim()}
+        >
           {isGenerating ? "Researching…" : "Research"}
         </button>
       </form>
 
-      {error && <p className="error-text">{error}</p>}
+      {error && <p className="text-danger text-sm font-medium mb-6">{error}</p>}
 
       {(isGenerating || statusLog.length > 0) && (
-        <div className="generation-panel">
-          <div className="card timeline-card">
+        <div className="flex flex-col gap-6">
+          <div className="bg-ink-surface border border-ink-border rounded p-6 sm:p-7">
             <StageTimeline statusLog={statusLog} activeStage={activeStage} />
           </div>
 

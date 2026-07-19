@@ -1,3 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-bg: #12151c;
+  --color-ink-surface: #1b2030;
+  --color-ink-surface-raised: #232940;
+  --color-ink-border: #2c3350;
+  --color-paper: #f7f3ea;
+  --color-paper-border: #e4dcc8;
+  --color-accent: #c9a24b;
+  --color-accent-dim: #8a7038;
+  --color-success: #6fae8a;
+  --color-danger: #c1666b;
+  --color-text-primary: #e8e6de;
+  --color-text-muted: #9098a8;
+  --color-text-on-paper: #2b2620;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius-default: 10px;
+  --radius-sm: 6px;
+}
+
 /* ==========================================================================
    Design tokens — "Research Ledger" concept.
    The app's real differentiator is its 4-stage pipeline (Plan → Search →
@@ -172,4 +197,131 @@ textarea {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Markdown Content Rendering (within ReportViewer)
+   ========================================================================== */
+
+.report-markdown {
+  color: var(--text-on-paper);
+  font-family: var(--font-body);
+  line-height: 1.75;
+  font-size: 0.98rem;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.report-markdown pre {
+  overflow-x: auto;
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.045);
+  border-radius: var(--radius-sm);
+  margin: 1.2em 0;
+}
+
+.report-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(0, 0, 0, 0.045);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.report-markdown pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9em;
+}
+
+.report-markdown h1,
+.report-markdown h2,
+.report-markdown h3 {
+  font-family: var(--font-display);
+  color: var(--text-on-paper);
+  margin-top: 1.5em;
+  margin-bottom: 0.6em;
+  font-weight: 600;
+}
+
+.report-markdown h1 {
+  font-size: 1.75rem;
+}
+
+.report-markdown h2 {
+  font-size: 1.4rem;
+  border-bottom: 1px solid var(--paper-border);
+  padding-bottom: 6px;
+}
+
+.report-markdown h3 {
+  font-size: 1.15rem;
+}
+
+.report-markdown p {
+  margin-bottom: 1em;
+}
+
+.report-markdown ul,
+.report-markdown ol {
+  margin-bottom: 1em;
+  padding-left: 1.5em;
+}
+
+.report-markdown ul {
+  list-style-type: disc;
+}
+
+.report-markdown ol {
+  list-style-type: decimal;
+}
+
+.report-markdown li {
+  margin-bottom: 0.4em;
+}
+
+.report-markdown a {
+  color: var(--accent-dim);
+  text-decoration: underline;
+}
+
+.report-markdown a:hover {
+  color: var(--accent);
+}
+
+.report-markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5em 0;
+  display: block;
+  overflow-x: auto;
+}
+
+.report-markdown th,
+.report-markdown td {
+  border: 1px solid var(--paper-border);
+  padding: 10px 12px;
+  text-align: left;
+  min-width: 120px;
+}
+
+.report-markdown th {
+  background: rgba(0, 0, 0, 0.02);
+  font-weight: 600;
+}
+
+.stream-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  background: var(--accent-dim);
+  vertical-align: text-bottom;
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
 }
